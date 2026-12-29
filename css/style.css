@@ -531,6 +531,11 @@
     display:inline-flex;align-items:center;gap:8px;
   }
   .biz .go:hover{text-decoration:underline;text-underline-offset:4px}
+  /* 見出しの右に置くリンク。幅が足りないときは見出しの下に折り返す */
+  .biz .ttl{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:16px}
+  .biz .ttl .go{display:inline-block;align-self:baseline;margin:0 0 -8px;padding:8px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
+  .biz .ttl .go:hover{text-decoration-color:currentColor}
+  .biz .ttl .arw{display:inline-block;margin-left:8px}
   .biz .go .arw{font-family:var(--f-mono);font-size:11px}
 
   .hero-mission{
