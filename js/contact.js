@@ -1,8 +1,9 @@
 // お問い合わせフォーム：入力値を集めて JSON で API（ashitamo80_corp_mail_api）に送る。
+// トップページと LP（lp/*.html）で共用する。ページにない項目は無視する。
 // 編集後は `npm run build` で js/contact.js を生成してコミットする。
 const MAIL_TO = 'info@ashitamo80.com';
 const TIMEOUT_MS = 15000;
-const FIELDS = ['company', 'name', 'email', 'size', 'topic', 'body'];
+const FIELDS = ['company', 'name', 'email', 'size', 'hr', 'topic', 'body'];
 // ローカル確認時は手元の API（uvicorn --port 8001）に送る
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 const LOCAL_ENDPOINT = 'http://localhost:8001/api/contact';
@@ -35,6 +36,8 @@ if (form && msg) {
             return false;
         return !el.checkValidity() || (el.required && el.value.trim() === '');
     });
+    // API に hr の項目はなく body は必須なので、LP では専任の有無と困りごと（任意）を body にまとめる
+    const composeBody = (hr, body) => hr ? `社内の人事専任: ${hr}\n\nいま困っていること:\n${body || '（未記入）'}` : body;
     const collect = () => {
         const value = (name) => control(name)?.value.trim() ?? '';
         return {
@@ -43,7 +46,7 @@ if (form && msg) {
             email: value('email'),
             size: value('size'),
             topic: value('topic'),
-            body: value('body'),
+            body: composeBody(value('hr'), value('body')),
             // ボットが埋めた場合は API 側で送信せずに成功扱いにする
             website: value('website'),
         };
